@@ -85,6 +85,14 @@ func test():
 	g.act(KEY_M)
 	g.begin(11)
 	assert(g.activity.window()>0.4)
+	# Release scene audio before Linux tears down its audio server.
+	g.set_physics_process(false)
+	g.effects.stop()
+	g.effects.sync_scene(false,false,false,false)
+	g.queue_free()
+	await process_frame
+	await create_timer(0.35).timeout
+	assert(not is_instance_valid(g))
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
 	print("PASS seven detours, retries, keyboard pier, rewards, map return")
 	quit()
