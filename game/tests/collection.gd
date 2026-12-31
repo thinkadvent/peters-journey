@@ -1,0 +1,21 @@
+extends SceneTree
+const Journey=preload("res://journey.gd")
+func _initialize():
+	var path="user://test-%d.cfg"%Time.get_ticks_usec()
+	var game=Journey.new(path)
+	for i in 42:
+		game.key(KEY_Q)
+		assert(game.target>=0)
+		while game.cursor==game.target: game.key(KEY_RIGHT)
+		game.key(KEY_E)
+		assert(game.found.size()==i)
+		while game.cursor!=game.target: game.key(KEY_RIGHT)
+		game.key(KEY_E)
+		assert(game.found.size()==i+1)
+	var saved=Journey.new(path)
+	assert(saved.found.size()==42)
+	saved.challenge()
+	assert(saved.target==-1)
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
+	print("PASS 42 and reload")
+	quit()

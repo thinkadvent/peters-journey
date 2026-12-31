@@ -1,0 +1,5 @@
+.engine/
+library/
+game/.godot/
+.DS_Store
+tools/geo/
