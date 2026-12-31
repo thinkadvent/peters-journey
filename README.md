@@ -1,8 +1,8 @@
 # 彼得之路
 
-[在线试玩](https://thinkadvent.github.io/peters-journey-web/) · [反馈问题与建议](https://github.com/thinkadvent/peters-journey/issues)
+[在线试玩](https://thinkadvent.github.io/peters-journey-web/) · [反馈问题](https://github.com/thinkadvent/peters-journey/issues) · [社区讨论](https://github.com/thinkadvent/peters-journey/discussions) · [版本下载](https://github.com/thinkadvent/peters-journey/releases)
 
-此处发布可运行的源码快照。请使用最新版本重新克隆。反馈时建议写明站号、重现步骤、期望和实际表现。帖子和附件公开可见，发出前请遮挡姓名、邮箱、本机路径、账号和令牌。
+这里提供可运行的公开源码快照。反馈请写明站号、操作和实际结果。请遮挡个人信息。提交 PR 前请检查个人资料、Git 署名和附件，公开贡献会显示贡献者身份。外部改动经维护者审核和测试后再纳入新版。
 
 一款给青少年玩的中文单人 2D 探索游戏。沿着四福音书记录的彼得足迹，从伯赛大出发，经历湖上风浪、院中的鸡鸣和复活后的海边早餐。七章共 42 站。
 

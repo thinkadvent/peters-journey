@@ -1,0 +1,29 @@
+name: 游戏问题
+description: 碰到卡关、画面、声音或存档问题时使用
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: 这里公开可见。请勿填写真实姓名、年龄、邮箱或学校。截图请先遮住账号、本机路径和通知。请勿上传存档、密码或密钥。
+  - type: input
+    id: where
+    attributes:
+      label: 在哪里遇到了问题？
+      placeholder: 网页版，第 30 站，靠近耶稣时
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 做了什么，发生了什么？
+      description: 写出按键顺序和看到的现象。能重复出现吗？
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 你原本希望发生什么？
+  - type: input
+    id: platform
+    attributes:
+      label: 游戏版本和浏览器名称（可选）
