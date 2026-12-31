@@ -112,10 +112,7 @@ func test():
 	g.activity.tick(g,1)
 	press(KEY_H,false)
 	assert(is_equal_approx(g.activity.time,0.48))
+	await release_campaign(g)
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
-	g.effects.stop()
-	g.queue_free()
-	await process_frame
-	await process_frame
 	print("PASS courtyard, two memories, net interruption, breakfast, focus")
 	quit()

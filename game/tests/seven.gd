@@ -192,6 +192,7 @@ func test():
 	g._physics_process(0.3)
 	press(KEY_D,false)
 	assert(g.travel>0 and g.station==10)
+	await release_campaign(g)
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
 	print("PASS seven menu, rowing, balance, seek, bread, recall and isolated progress")
 	quit()

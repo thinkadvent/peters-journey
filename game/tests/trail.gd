@@ -164,6 +164,7 @@ func test():
 	g.act(KEY_ESCAPE)
 	assert(g.trail==null and g.mode=="home")
 	assert(g.progress._done==saved and Progress.new(path)._done==saved and Growth.xp(g.progress)==16)
+	await release_campaign(g)
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
 	print("PASS trail 01 10 25 39 keyboard walks, quiz, exits and reload")
 	quit()

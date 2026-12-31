@@ -3,6 +3,16 @@ extends SceneTree
 const Play=preload("res://adventure.gd")
 const Quests=preload("res://quests.gd")
 
+func release_campaign(g):
+	# The audio server may still own the last cue when the scene is freed.
+	g.set_physics_process(false)
+	g.effects.stop()
+	g.effects.sync_scene(false,false,false,false)
+	g.queue_free()
+	await process_frame
+	await create_timer(0.4).timeout
+	assert(not is_instance_valid(g))
+
 func press(code,down):
 	var event=InputEventKey.new()
 	event.keycode=code

@@ -132,14 +132,7 @@ func test():
 		g.act(KEY_ESCAPE)
 		assert(not a.side.active and not g.pause and a.cleared.is_empty())
 		assert(g.total==0 and g.progress._done==initial and Progress.new(path)._done==initial)
-	# Release scene audio before Linux tears down its audio server.
-	g.set_physics_process(false)
-	g.effects.stop()
-	g.effects.sync_scene(false,false,false,false)
-	g.queue_free()
-	await process_frame
-	await create_timer(0.35).timeout
-	assert(not is_instance_valid(g))
+	await release_campaign(g)
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
 	print("PASS 42 stations, subtitle replay, net routes, basket combo, pause and retry")
 	quit()
