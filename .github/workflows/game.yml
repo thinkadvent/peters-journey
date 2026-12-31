@@ -23,7 +23,9 @@ jobs:
       - name: Prepare Godot 4.7.2
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends zsh xvfb xauth libgl1-mesa-dri libxinerama1 libxcursor1 libxi6 libxrandr2 libasound2t64
+          sudo apt-get install -y --no-install-recommends zsh xvfb xauth libgl1-mesa-dri libxinerama1 libxcursor1 libxi6 libxrandr2 libasound2t64 libpulse0 pulseaudio libspeechd2 speech-dispatcher speech-dispatcher-espeak-ng
+          pulseaudio --start --exit-idle-time=-1
+          speech-dispatcher -d
           cd "$RUNNER_TEMP"
           name=Godot_v4.7.2-stable_linux.x86_64
           curl -fsSL --retry 3 "https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/$name.zip" -o game.zip
